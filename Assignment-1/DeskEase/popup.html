@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DeskEase</title>
+<link rel="stylesheet" href="pages.css">
+<style>
+  body{width:340px;padding:14px;background:var(--de-page)}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .hero{display:flex;align-items:center;gap:14px;padding:14px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 0% 0%,var(--de-accent-soft),transparent 60%);opacity:.8;pointer-events:none}
+  .ring{position:relative;width:78px;height:78px;flex:none}
+  .ring svg{width:78px;height:78px;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:7}
+  .ring .track{stroke:var(--de-line)}
+  .ring .prog{stroke:var(--de-accent);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+  .ring .mins{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:750;font-size:20px;line-height:1}
+  .ring .mins small{display:block;font-size:10px;font-weight:600;color:var(--de-muted);margin-top:2px}
+  .hero-text{position:relative}
+  .hero-text b{display:block;font-size:15px}
+  .hero-text span{font-size:12.5px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+  .tile{padding:10px;text-align:center}
+  .tile .n{font-size:20px;font-weight:750;line-height:1.1}
+  .tile .l{font-size:11px;color:var(--de-muted);font-weight:600}
+  .water-ctl{display:flex;justify-content:center;gap:6px;margin-top:4px}
+  .mini{cursor:pointer;width:24px;height:22px;border-radius:7px;border:1px solid var(--de-border);background:var(--de-bg2);font-weight:700;line-height:1;padding:0}
+  .mini.plus{background:var(--de-water);color:#fff;border-color:transparent}
+  .week{padding:12px 14px 10px}
+  .week h4{margin:0 0 8px;font-size:12px;color:var(--de-muted);font-weight:650;display:flex;justify-content:space-between}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:62px}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+  .bar i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--de-accent);opacity:.85;min-height:4px;transition:height .5s ease}
+  .bar.today i{background:var(--de-glow);opacity:1}
+  .bar span{font-size:10px;color:var(--de-muted);font-weight:600}
+  .actions{display:flex;gap:8px;margin:10px 0}
+  .actions .btn{flex:1}
+  footer{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 2px 0}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="logo" id="logo"></span>DeskEase</div>
+    <label class="switch" title="Turn reminders on or off"><input type="checkbox" id="enabled" aria-label="Reminders on"><span></span></label>
+  </header>
+
+  <section class="card hero">
+    <div class="ring"><svg viewBox="0 0 78 78"><circle class="track" cx="39" cy="39" r="33"/><circle class="prog" id="prog" cx="39" cy="39" r="33" stroke-dasharray="207.3" stroke-dashoffset="207.3"/></svg>
+      <div class="mins" id="mins">–</div></div>
+    <div class="hero-text"><b id="heroTitle">Next stretch</b><span class="muted" id="heroSub"></span></div>
+  </section>
+
+  <section class="tiles">
+    <div class="card tile"><div class="n" id="moves">0</div><div class="l">Moves today</div></div>
+    <div class="card tile"><div class="n" id="water">0</div><div class="l" id="waterLabel">Glasses</div>
+      <div class="water-ctl"><button class="mini" id="waterMinus" aria-label="Remove a glass">−</button><button class="mini plus" id="waterPlus" aria-label="Add a glass">+</button></div></div>
+    <div class="card tile"><div class="n" id="streak">0</div><div class="l">Day streak</div></div>
+  </section>
+
+  <section class="card week">
+    <h4><span>Moves this week</span><span id="weekTotal"></span></h4>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <div class="actions">
+    <button class="btn primary" id="breakNow">Take a break now</button>
+    <button class="btn" id="pause">Pause 1 hour</button>
+  </div>
+  <footer><a href="library.html" target="_blank">Moves library</a><a href="#" id="settings">Settings</a></footer>
+
+<script src="exercises.js"></script>
+<script src="figure.js"></script>
+<script src="card.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

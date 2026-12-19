@@ -11,6 +11,9 @@ never unverified numbers.
 > concept in that spec, with fewer files and dependencies so it is easy to follow
 > and to explain. What was left out is listed at the end.
 
+## Demo video
+▶️ Watch the demo: https://youtu.be/oP67aNHkcws
+
 ## Assignment checklist
 
 | Requirement | Where |

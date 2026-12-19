@@ -2,6 +2,9 @@
 
 Gentle, office-safe movement breaks with animated guides, plus eye breaks and water reminders.
 
+## Demo video
+▶️ Watch the demo: https://youtu.be/T9GR2_Mjyzs
+
 ## Install (load unpacked)
 1. Unzip `DeskEase.zip` – you'll get a `DeskEase` folder.
 2. Open Chrome and go to `chrome://extensions`.
